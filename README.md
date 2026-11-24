@@ -5,6 +5,43 @@ Source and configuration files for wiki.mcneel.com
 The McNeel wiki automatically synchronizes with the text files in this git repository.
 
 ----
+**Static read-only mode**
+
+wiki.mcneel.com is currently served as plain HTML, with no PHP on the server
+(WWW-3935). The server ran PHP 7.2, which gets no fix for the PHP2Shell remote code
+execution bugs (CVE-2026-109618/109619). This stays in place until the wiki's content
+and redirects move to the services behind www.rhino3d.com. Editing is unavailable and
+the wiki no longer syncs with this repo; to change a page, edit it here and export again.
+
+1. On any machine with docker, git and perl, render the site. It uses the
+   redirect plugin's rules from `conf/dokuwiki/conf/redirect.conf`; set
+   `DOKUWIKI_VERSION` if the server's `/var/www/dokuwiki/VERSION` isn't 2020-07-29.
+```bash
+conf/static/export.sh ~/wiki-static
+```
+   Check the summary it prints and `~/wiki-static/report.txt` (anything other than 200 was not exported).
+2. Copy the result to the server:
+```bash
+rsync -a --delete ~/wiki-static/site ~/wiki-static/redirects.conf conf/static/lighttpd/lighttpd.conf wiki-server:/tmp/wiki-static/
+ssh wiki-server 'sudo rsync -a --delete --chown=root:root /tmp/wiki-static/ /var/www/wiki-static/'
+```
+3. On the server, switch lighttpd to [conf/static/lighttpd/lighttpd.conf](conf/static/lighttpd/lighttpd.conf)
+   (same certificate, same certbot webroot) and remove PHP so nothing can run it:
+```bash
+sudo cp /etc/lighttpd/lighttpd.conf /etc/lighttpd/lighttpd.conf.dokuwiki
+sudo lighttpd-disable-mod fastcgi-php fastcgi
+sudo cp /var/www/wiki-static/lighttpd.conf /etc/lighttpd/lighttpd.conf
+sudo lighttpd -tt -f /etc/lighttpd/lighttpd.conf && sudo systemctl restart lighttpd
+sudo apt-get purge 'php*'
+```
+   To publish page changes later, repeat steps 1 and 2; no restart is needed. If
+   `conf/dokuwiki/conf/redirect.conf` changed, also restart lighttpd, which only reads
+   `redirects.conf` at startup:
+```bash
+sudo lighttpd -tt -f /etc/lighttpd/lighttpd.conf && sudo systemctl restart lighttpd
+```
+
+----
 **To bring up a new wiki server**
 1. Launch new Ubuntu instance on EC2. Typical configuration:
   - Ubuntu Server 18.04 LTS (HVM), SSD Volume Type - 64 bit
