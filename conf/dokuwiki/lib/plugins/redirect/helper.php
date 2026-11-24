@@ -62,6 +62,18 @@ class helper_plugin_redirect extends DokuWiki_Admin_Plugin {
      */
     public function getRedirectURL($id) {
         $redirects = confToHash(self::CONFIG_FILE);
+        $newID = "";
+        foreach ( $redirects as $mask=>$target )
+        {
+          $regex_mask = '/^'.str_replace( '\*', '(.*)', preg_quote( $mask, '/' ) ).'/';
+          if ( preg_match( $regex_mask, $id, $matches ) )
+          {
+               $newID = preg_replace( $regex_mask, $target, $id );
+               break;
+          }
+        }
+
+        $redirects[$id] = $newID;
         if(empty($redirects[$id])) return false;
 
         if(preg_match('/^https?:\/\//', $redirects[$id])) {

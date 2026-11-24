@@ -13,10 +13,11 @@ if (!defined('DOKU_INC')) die();
     <?php html_msgarea() ?>
     <div class="buttons">
 		<span><font color=#8D8D8D>&copy; 1997-<?php print(date("Y")) ?>&nbsp;<b>McNeel</b> &bull;
-		<a title="Seattle: US, Canada, Australia, &amp; New Zealand" href="http://www.en.na.mcneel.com/contact.htm">North America</a> &bull;
-		<a title="Barcelona: Europe, Middle East, &amp; Africa" href="http://www.en.emea.mcneel.com">Europe</a> &bull;
-		<a title="Miami: Latin American &amp; Southeast US" href="http://www.en.la.mcneel.com">Latin America</a> &bull;
-		<a href="http://www.en.as.mcneel.com">Asia</a></font>&nbsp;&nbsp;&nbsp;&nbsp;
+		<a title="Seattle: US, Canada, Australia, &amp; New Zealand" href="https://www.rhino3d.com/mcneel/contact/napa/">North America</a> &bull;
+		<a title="Barcelona: Europe, Middle East, &amp; Africa" href="https://www.rhino3d.com/mcneel/contact/emea/">Europe</a> &bull;
+		<a title="Miami: Latin American &amp; Southeast US" href="https://www.rhino3d.com/mcneel/contact/la/">Latin America</a> &bull;
+		<a href="https://www.rhino3d.com/mcneel/contact/asia/">Asia</a> &bull;
+		<a href="https://www.rhino3d.com/mcneel/contact/korea/">Korea</a></font>&nbsp;&nbsp;&nbsp;&nbsp;
 		</span>
         <?php
             tpl_license('button', true, false, false); // license button, no wrapper
@@ -29,7 +30,6 @@ if (!defined('DOKU_INC')) die();
     </div>
 </div></div><!-- /footer -->
 
-<!-- Google GA3 tracking -->
 <script>
   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
   (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -40,19 +40,6 @@ if (!defined('DOKU_INC')) die();
   ga('send', 'pageview');
 
 </script>
-
-
-<!-- Google tag GA4 --> 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQ9K187465"></script> 
-<script> 
-    window.dataLayer = window.dataLayer || []; 
-    function gtag(){dataLayer.push(arguments);} 
-    gtag('js', new Date()); 
-    
-    gtag('config', 'G-EQ9K187465'); 
-</script>
-
-
 
 <?php
 tpl_includeFile('footer.html');
